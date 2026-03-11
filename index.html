@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Ranpariya | Portfolio</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --text-light: #f8fafc;
+            --accent: #3b82f6;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e1b4b 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: exclusion;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1));
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .link-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .visitor-tracker {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+    </style>
+    
+    <!-- Google Analytics / Google Tag Manager snippet placeholder -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TRACKING_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // Replace G-TRACKING_ID with real Google Analytics Measurement ID to start tracking
+      gtag('config', 'G-TRACKING_ID');
+    </script>
+</head>
+<body>
+    <div class="custom-cursor" id="cursor"></div>
+
+    <div class="glass-panel">
+        <h1>Yash Ranpariya</h1>
+        <p>Passionate Developer | Open Source Enthusiast | Lifelong Learner</p>
+        
+        <p>Welcome to my personal portfolio space. Explore my open-source projects, reach out to me via email or LinkedIn.</p>
+
+        <div class="links-grid">
+            <a href="https://github.com/Yash-Ranpariya" class="link-btn" onclick="trackClick('GitHub')">GitHub Profile</a>
+            <a href="https://www.linkedin.com/in/yash-ranpariya-171809375/" class="link-btn" onclick="trackClick('LinkedIn')">LinkedIn</a>
+            <a href="mailto:yashranpariya32@gmail.com" class="link-btn" onclick="trackClick('Email')">Contact Me</a>
+        </div>
+        
+        <div class="visitor-tracker">
+            <p>Live Website with Full Analytics Ready</p>
+        </div>
+    </div>
+
+    <script>
+        // Custom Cursor functionality
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+        });
+
+        // Analytics click tracking function!
+        function trackClick(btnName) {
+            console.log("User clicked on: " + btnName);
+            // This sends a custom event to Google Analytics
+            gtag('event', 'click', {
+              'event_category': 'outbound',
+              'event_label': btnName
+            });
+        }
+    </script>
+</body>
+</html>
